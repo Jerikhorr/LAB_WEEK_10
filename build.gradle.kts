@@ -1,5 +1,7 @@
-// Top-level build file where you can add configuration options common to all sub-projects/modules.
+// build.gradle.kts (Project: LAB_WEEK_10)
+
 plugins {
-    alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.kotlin.android) apply false
+    id("com.android.application") version "8.4.0" apply false // <-- VERSI BARU
+    id("org.jetbrains.kotlin.android") version "1.9.22" apply false // <-- VERSI BARU
+    id("org.jetbrains.kotlin.kapt") version "1.9.22" apply false // <-- VERSI BARU
 }
