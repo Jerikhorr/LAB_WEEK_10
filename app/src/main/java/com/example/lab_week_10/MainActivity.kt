@@ -1,14 +1,11 @@
-// Lokasi: app/src/main/java/com/example/namaappanda/MainActivity.kt
 package com.example.lab_week_10 // Ganti ini jika perlu
 
-// --- TAMBAHKAN SEMUA IMPORTS INI ---
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.ViewModelProvider
-import com.example.lab_week_10.viewmodels.TotalViewModel // Pastikan ini menunjuk ke ViewModel Anda
-// --- AKHIR DARI IMPORTS ---
+import com.example.lab_week_10.viewmodels.TotalViewModel
 
 class MainActivity : AppCompatActivity() {
     private val viewModel by lazy {
@@ -22,18 +19,20 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun updateText(total: Int) {
-        // Gunakan <TextView> agar Kotlin tahu ini TextView
+        // Ini mencari text_total di activity_main.xml
         findViewById<TextView>(R.id.text_total).text =
             getString(R.string.text_total, total)
     }
 
+    // --- PERBAIKI FUNGSI INI ---
     private fun prepareViewModel() {
-        // Sekarang .observe() akan BERFUNGSI karena viewModel.total adalah LiveData
-        viewModel.total.observe(this) { total ->
-            updateText(total)
+        // Observer akan mengembalikan 'it' sebagai 'Int?' (nullable Int)
+        viewModel.total.observe(this) { totalValue ->
+            // Gunakan 'totalValue ?: 0' untuk menangani jika nilainya null
+            // Ini akan mengirim 0 ke updateText jika totalValue adalah null
+            updateText(totalValue ?: 0)
         }
 
-        // Gunakan <Button> agar Kotlin tahu ini Button
         findViewById<Button>(R.id.button_increment).setOnClickListener {
             viewModel.incrementTotal()
         }
